@@ -1,6 +1,6 @@
 id: newsheen-wled
 next_steps:
-  - "Your Sheen is now its own Wi-Fi hotspot. On a phone or laptop, join the network 'WLED-AP' (password: wled1234)."
+  - "Your Sheen is now its own Wi-Fi hotspot. On a phone or laptop, join its 'WLED-<id>' network, where <id> is six characters unique to your puck (password: wled1234)."
   - "A setup page opens automatically — or browse to http://4.3.2.1 — then open Config, then WiFi Setup."
   - "Under 'Access Point (AP)', set your own AP SSID and AP password to name and secure your Sheen's hotspot, then Save."
   - "Prefer an existing Wi-Fi network? Enter its Network Name + password at the top of the same page instead."
@@ -10,11 +10,13 @@ model: "Newsheen Puck"
 mcu: esp32-s3
 version: "17.0.0-dev"
 recommended: true
-description: "WLEDkitty — WLED for Retia devices, tuned for the Newsheen puck (ESP32-S3). Drives the 8 addressable LEDs inside the translucent cat lamp, makes them dance to sound through the onboard I²S mic, and takes commands from a 21-key IR remote. Boots into the Freqwave audio visualizer; full WLED web UI over its own Wi-Fi AP."
+description: "WLEDkitty — WLED for Retia devices, tuned for the Newsheen puck (ESP32-S3). Drives the 8 addressable LEDs inside the translucent cat lamp, makes them dance to sound with an I²S mic on the J3 header, and takes commands from a 21-key IR remote. Solder on an optional shock sensor and a boop on the lamp switches it on or off. Boots into a Pride rainbow; full WLED web UI over its own Wi-Fi AP."
 program_url: https://github.com/RetiaLLC/WLEDkitty
 quickstart:
   - "Flash this firmware, then unplug and replug the puck (USB-C)."
-  - "It boots into Freqwave — play music or talk near it and the 8 LEDs dance to the sound. (Audio effects go dark in a silent room; that's the effect resting, not a fault.)"
+  - "It boots into a Pride rainbow. With an I²S mic on the J3 header, pick any ♪/♫ effect and the 8 LEDs dance to the sound. (Audio effects go dark in a silent room; that's the effect resting, not a fault.)"
+  - "Optional boop sensor: solder a 2-leg spring shock switch (SW-18020P style) between back pads '02 CHG_CNTRL' and the 'GND' beside it, either way round. Tap the lamp to switch it on or off."
+  - "To make a boop change the pattern or load a preset, open Config, then Usermods, then BoopSensor. Lower 'min-edges' there if it takes too hard a tap."
   - "Point the bundled 21-key IR remote at it for colors, white, brightness, and effects."
   - "Join its 'WLED-<id>' WiFi network (password 'wled1234') and open http://4.3.2.1 for the full web UI + effect picker (any ♪/♫ effect is sound-reactive)."
 provenance:
