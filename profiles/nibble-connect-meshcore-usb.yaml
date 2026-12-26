@@ -5,7 +5,7 @@ model: "Nibble Connect"
 mcu: esp32-s3
 version: "1.18.0"
 radio: sx1262
-description: "MeshCore companion for the Nibble Connect (purple board, no screen) that connects to the MeshCore web or desktop client over USB serial, with no Bluetooth pairing. Flash this if the Nibble stays plugged into a computer."
+description: "MeshCore companion for the Nibble Connect (purple board, no screen) that connects to the MeshCore web or desktop client over USB serial, with no Bluetooth pairing. Flash this if the Nibble stays plugged into a computer. Stay on 1.18.0-sk.3 or newer: the older builds listed below do not answer the client on this board."
 program_url: https://github.com/RetiaLLC/MeshCore
 quickstart:
   - "Flash this firmware, then open the MeshCore client at https://client.meshcore.co.uk"

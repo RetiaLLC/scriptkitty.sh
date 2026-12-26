@@ -5,7 +5,7 @@ model: "Nibble Connect"
 mcu: esp32-s3
 version: "1.18.0"
 radio: sx1262
-description: "MeshCore companion for the Nibble Connect (purple board, no screen). Pairs to the MeshCore phone app over Bluetooth with PIN 123456. Use this build on the Nibble Connect, not the Nibble Zero one: the two boards wire the radio differently."
+description: "MeshCore companion for the Nibble Connect (purple board, no screen). Pairs to the MeshCore phone app over Bluetooth with PIN 123456. Use this build on the Nibble Connect, not the Nibble Zero one: the two boards wire the radio differently. Stay on 1.18.0-sk.3 or newer: the older builds listed below do not answer the app on this board."
 program_url: https://github.com/RetiaLLC/MeshCore
 quickstart:
   - "Flash this firmware, then open the MeshCore app and pair over Bluetooth with PIN 123456. A new board shows up as 'MeshCore-' followed by eight letters and digits."
