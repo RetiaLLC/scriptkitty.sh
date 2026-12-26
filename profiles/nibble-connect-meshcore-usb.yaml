@@ -1,0 +1,21 @@
+id: nibble-connect-meshcore-usb
+display_name: "MeshCore Companion (USB Serial) - Nibble Connect"
+product_line: nibble
+model: "Nibble Connect"
+mcu: esp32-s3
+version: "1.18.0"
+radio: sx1262
+description: "MeshCore companion for the Nibble Connect (purple board, no screen) that connects to the MeshCore web or desktop client over USB serial, with no Bluetooth pairing. Flash this if the Nibble stays plugged into a computer."
+program_url: https://github.com/RetiaLLC/MeshCore
+quickstart:
+  - "Flash this firmware, then open the MeshCore client at https://client.meshcore.co.uk"
+  - "Click Connect, choose the Serial (USB) transport and pick the Nibble's port."
+  - "Set your region and radio preset in the client before transmitting. The build starts on the EU narrow preset (869.618 MHz)."
+provenance:
+  binary_source: channel
+  channel:
+    repo: RetiaLLC/MeshCore
+    # Same image as the Nibble Screen Connect USB build, with its own verification file: see
+    # nibble-connect-meshcore.yaml for why.
+    asset_pattern: "meshcore-screen-connect-usb.factory.bin"
+    verification_pattern: "verification-nibble-connect-usb.json"

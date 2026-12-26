@@ -1,0 +1,22 @@
+id: nibble-connect-meshcore
+display_name: "MeshCore Companion (Bluetooth) - Nibble Connect"
+product_line: nibble
+model: "Nibble Connect"
+mcu: esp32-s3
+version: "1.18.0"
+radio: sx1262
+description: "MeshCore companion for the Nibble Connect (purple board, no screen). Pairs to the MeshCore phone app over Bluetooth with PIN 123456. Use this build on the Nibble Connect, not the Nibble Zero one: the two boards wire the radio differently."
+program_url: https://github.com/RetiaLLC/MeshCore
+quickstart:
+  - "Flash this firmware, then open the MeshCore app and pair over Bluetooth with PIN 123456. A new board shows up as 'MeshCore-' followed by eight letters and digits."
+  - "Set your region and radio preset in the app before transmitting. The build starts on the EU narrow preset (869.618 MHz)."
+provenance:
+  binary_source: channel
+  channel:
+    repo: RetiaLLC/MeshCore
+    # The Nibble Connect runs the Nibble Screen Connect image (same radio pins). It has its own
+    # verification file, so this card only moves to a build that was tested on a Nibble Connect:
+    # the board has no button on GPIO1, and a build without the pull-up there (before 1.18.0-sk.3)
+    # drops into CLI rescue mode after every start.
+    asset_pattern: "meshcore-screen-connect-ble.factory.bin"
+    verification_pattern: "verification-nibble-connect-ble.json"
