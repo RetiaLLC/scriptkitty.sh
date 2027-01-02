@@ -5,13 +5,19 @@ model: "Nibble Screen Connect"
 mcu: esp32-s3
 version: "2.7.15"
 radio: sx1262
-description: "Meshtastic 2.7.15 for the Nibble Screen Connect (green board, SX1262)."
+description: "Meshtastic for the Nibble Screen Connect (green board, Seeed Wio-SX1262). The Flash button still gives 2.7.15, which never switches the radio's antenna to receive: the board transmits normally but hears about 30 dB too little. The fixed build, 2.7.23-sk.1, is listed below as untested: on a REV 02 board its radio, Bluetooth and settings passed the bench test, but nobody has looked at its display yet."
 program_url: https://github.com/RetiaLLC/ScriptkittyMeshtastic
 recommended: true
-
+quickstart:
+  - "Flash, then set your region in a Meshtastic client (phone app over Bluetooth, or the web client). The radio stays off until a region is set."
 provenance:
-  binary_source: static
-  exception: "Prebuilt 0x0 flash image imported from the live nugget.dev catalog (RetiaLLC/esp-web-flasher-wifi-nugget). Reproduced as-is for launch; provenance migration to release/ci is tracked separately."
-  imported_from:
-    repo: RetiaLLC/esp-web-flasher-wifi-nugget
-    path: js/binaries-esp32s3/nibble_screen_connect_meshtastic.bin
+  binary_source: channel
+  # Until this board's build in a release is promoted (verification-nibble-screen-connect.json), the
+  # Flash button keeps giving the committed firmware/nibble-screen-connect-meshtastic.bin, the 2.7.15
+  # image imported from the nugget.dev catalog (RetiaLLC/esp-web-flasher-wifi-nugget,
+  # js/binaries-esp32s3/nibble_screen_connect_meshtastic.bin). After the first promotion, delete that
+  # file and bring "version" and the description up to date.
+  channel:
+    repo: RetiaLLC/ScriptkittyMeshtastic
+    asset_pattern: "nibble-screen-connect-meshtastic.factory.bin"
+    verification_pattern: "verification-nibble-screen-connect.json"
