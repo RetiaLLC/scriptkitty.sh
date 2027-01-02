@@ -3,14 +3,16 @@ display_name: "Nibble Connect Meshtastic (SX1262)"
 product_line: nibble
 model: "Nibble Connect"
 mcu: esp32-s3
+version: "2.7.23"
 radio: sx1262
-description: "Meshtastic for the Nibble Connect (purple board, Seeed SX1262)."
+description: "Meshtastic for the Nibble Connect (purple board, Seeed Wio-SX1262). Use 2.7.23-sk.1 or newer. The image offered here before January 2027 (it reports 2.6.8) never switched the radio's antenna to receive: a board on it transmits normally but hears about 20 dB too little and can go days without finding another node. Flashing the current build fixes it and keeps your settings."
 program_url: https://github.com/RetiaLLC/ScriptkittyMeshtastic
 recommended: true
-
+quickstart:
+  - "Flash, then set your region in a Meshtastic client (phone app over Bluetooth, or the web client). The radio stays off until a region is set."
 provenance:
-  binary_source: static
-  exception: "Prebuilt 0x0 flash image imported from the live nugget.dev catalog (RetiaLLC/esp-web-flasher-wifi-nugget). Reproduced as-is for launch; provenance migration to release/ci is tracked separately."
-  imported_from:
-    repo: RetiaLLC/esp-web-flasher-wifi-nugget
-    path: js/binaries-esp32s3/nibble_firmware_meshtastic.bin
+  binary_source: channel
+  channel:
+    repo: RetiaLLC/ScriptkittyMeshtastic
+    asset_pattern: "nibble-connect-meshtastic.factory.bin"
+    verification_pattern: "verification-nibble-connect.json"
